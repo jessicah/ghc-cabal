@@ -1092,8 +1092,9 @@ addLibraryPath os paths = addEnv
   where
     pathsString = intercalate [searchPathSeparator] paths
     ldPath = case os of
-               OSX -> "DYLD_LIBRARY_PATH"
-               _   -> "LD_LIBRARY_PATH"
+               OSX   -> "DYLD_LIBRARY_PATH"
+               Haiku -> "LIBRARY_PATH"
+               _     -> "LD_LIBRARY_PATH"
 
     addEnv [] = [(ldPath,pathsString)]
     addEnv ((key,value):xs)

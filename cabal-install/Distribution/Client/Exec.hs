@@ -86,6 +86,7 @@ sandboxEnvironment verbosity sandboxDir comp platform programDb iEnv =
     (Platform _ os) = platform
     ldPath = case os of
                OSX     -> "DYLD_LIBRARY_PATH"
+               Haiku   -> "LIBRARY_PATH"
                Windows -> "PATH"
                _       -> "LD_LIBRARY_PATH"
     env getGlobalPackageDB hcProgram packagePathEnvVar = do

@@ -43,6 +43,7 @@ main = setupAndCabalTest . recordMode DoNotRecord $ do
         -- Run the C program
         let ldPath = case hostPlatform lbi of
                        Platform _ OSX     -> "DYLD_LIBRARY_PATH"
+                       Platform _ Haiku   -> "LIBRARY_PATH"
                        Platform _ Windows -> "PATH"
                        Platform _ _other  -> "LD_LIBRARY_PATH"
         oldLdPath <- liftIO $ getEnv' ldPath
